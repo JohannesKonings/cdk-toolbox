@@ -9,6 +9,7 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "moduleResolution": "bundler",
+    "customConditions": ["development"],
     "resolvePackageJsonImports": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

@@ -6,7 +6,6 @@
   "exports": {
     ".": {
       "development": "./src/index.ts",
-      "import": "./src/index.ts",
       "default": "./dist/index.mjs"
     },
     "./package.json": "./package.json"
