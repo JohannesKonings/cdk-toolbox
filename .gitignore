@@ -6,3 +6,4 @@ cdk.out
 test-results
 *.log
 .DS_Store
+.vite-hooks/_
