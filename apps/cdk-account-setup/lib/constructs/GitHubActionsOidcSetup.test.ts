@@ -33,7 +33,8 @@ describe("GitHubActionsOidcSetup", () => {
                 "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
               },
               StringLike: {
-                "token.actions.githubusercontent.com:sub": "repo:JohannesKonings/cdk-toolbox:*",
+                "token.actions.githubusercontent.com:sub":
+                  "repo:JohannesKonings@14806640/cdk-toolbox@1409112948:*",
               },
             },
           }),
