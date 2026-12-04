@@ -30,5 +30,5 @@ vp -C apps/cdk-app-non-ephemeral exec cdk synth
 
 ## GitHub Actions prerequisites
 
-- `AWS_ROLE_TO_ASSUME` secret (created later by real account-setup OIDC stack)
+- `AWS_ROLE_TO_ASSUME` secret: ARN of `GitHubActionsCdkDeployRole` from `AccountSetupStack` (`GitHubActionsDeployRoleArn`). The first account-setup deploy is local; later workflow runs assume this role.
 - `CDK_DEFAULT_ACCOUNT` is set from OIDC credentials in deploy workflows
