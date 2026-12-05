@@ -29,6 +29,24 @@
       "status": "repo-owned"
     },
     {
+      "name": "aws-cdk",
+      "range": "2.1144.0",
+      "level": "package",
+      "package": "apps/cdk-account-setup",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
+      "name": "aws-cdk-lib",
+      "range": "2.272.0",
+      "level": "package",
+      "package": "apps/cdk-account-setup",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
       "name": "cdk-preflight",
       "range": "^1.20.19",
       "level": "package",
@@ -36,6 +54,33 @@
       "plugin": "cdk-toolbox",
       "block": "cdk-preflight",
       "status": "added"
+    },
+    {
+      "name": "constructs",
+      "range": "^10.8.1",
+      "level": "package",
+      "package": "apps/cdk-account-setup",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
+      "name": "aws-cdk",
+      "range": "2.1144.0",
+      "level": "package",
+      "package": "apps/cdk-app-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
+      "name": "aws-cdk-lib",
+      "range": "2.272.0",
+      "level": "package",
+      "package": "apps/cdk-app-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
     },
     {
       "name": "cdk-preflight",
@@ -47,6 +92,33 @@
       "status": "added"
     },
     {
+      "name": "constructs",
+      "range": "^10.8.1",
+      "level": "package",
+      "package": "apps/cdk-app-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
+      "name": "aws-cdk",
+      "range": "2.1144.0",
+      "level": "package",
+      "package": "apps/cdk-app-non-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
+      "name": "aws-cdk-lib",
+      "range": "2.272.0",
+      "level": "package",
+      "package": "apps/cdk-app-non-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
+    },
+    {
       "name": "cdk-preflight",
       "range": "^1.20.19",
       "level": "package",
@@ -54,6 +126,15 @@
       "plugin": "cdk-toolbox",
       "block": "cdk-preflight",
       "status": "added"
+    },
+    {
+      "name": "constructs",
+      "range": "^10.8.1",
+      "level": "package",
+      "package": "apps/cdk-app-non-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-apps",
+      "status": "repo-owned"
     }
   ]
 }

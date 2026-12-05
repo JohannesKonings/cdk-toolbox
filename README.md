@@ -11,6 +11,10 @@ vite-plus monorepo for shared CDK constructs and deployment apps. The published 
 | `apps/cdk-app-ephemeral`     | Ephemeral PR stacks (deploy on PR, destroy on merge) |
 | `apps/cdk-app-non-ephemeral` | Permanent main stack (deploy on main only)           |
 
+## Scaffold
+
+`cdkToolbox()` writes a CDK app when the package name is `cdk-app`, and an account-setup app (GitHub OIDC provider plus a deploy role) when the package name is `cdk-account-setup`. vite-plus-base 0.0.17 places those two apps for `vp create @jaykingson:monorepo -- --plugins cdk-toolbox`. Any other package only receives the CDK devDependencies.
+
 ## Quick start
 
 ```bash

@@ -1,6 +1,6 @@
 {
   "name": "@jaykingson/cdk-toolbox",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "CDK apps and bingo blocks for vite-plus-base.",
   "license": "MIT",
   "repository": {
@@ -10,7 +10,8 @@
   "files": [
     "dist",
     "src/bingo-blocks/index.ts",
-    "src/bingo-blocks/blockCdkPreflight/blockCdkPreflight.ts"
+    "src/bingo-blocks/blockCdkPreflight/blockCdkPreflight.ts",
+    "src/bingo-blocks/blockCdkApps/blockCdkApps.ts"
   ],
   "type": "module",
   "exports": {
