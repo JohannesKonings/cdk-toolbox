@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "dependencies": [
+    {
+      "name": "@types/node",
+      "range": "^26.6.10",
+      "level": "workspace",
+      "package": ".",
+      "plugin": "@jaykingson/vite-plus-base",
+      "block": "typescript",
+      "status": "repo-owned"
+    },
+    {
+      "name": "dependency-cruiser",
+      "range": "^18.5.0",
+      "level": "workspace",
+      "package": ".",
+      "plugin": "@jaykingson/vite-plus-base",
+      "block": "agent-skills",
+      "status": "repo-owned"
+    },
+    {
+      "name": "tsrs",
+      "range": "7.1.0-beta.tsrs2",
+      "level": "workspace",
+      "package": ".",
+      "plugin": "@jaykingson/vite-plus-base",
+      "block": "typescript",
+      "status": "repo-owned"
+    },
+    {
+      "name": "cdk-preflight",
+      "range": "^1.20.19",
+      "level": "package",
+      "package": "apps/cdk-account-setup",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-preflight",
+      "status": "added"
+    },
+    {
+      "name": "cdk-preflight",
+      "range": "^1.20.19",
+      "level": "package",
+      "package": "apps/cdk-app-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-preflight",
+      "status": "added"
+    },
+    {
+      "name": "cdk-preflight",
+      "range": "^1.20.19",
+      "level": "package",
+      "package": "apps/cdk-app-non-ephemeral",
+      "plugin": "cdk-toolbox",
+      "block": "cdk-preflight",
+      "status": "added"
+    }
+  ]
+}

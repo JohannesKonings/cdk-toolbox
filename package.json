@@ -1,24 +1,53 @@
 {
-  "name": "cdk-toolbox",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@jaykingson/cdk-toolbox",
+  "version": "0.0.1",
+  "description": "CDK apps and bingo blocks for vite-plus-base.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JohannesKonings/cdk-toolbox.git"
+  },
+  "files": [
+    "dist",
+    "src/bingo-blocks/index.ts",
+    "src/bingo-blocks/blockCdkPreflight/blockCdkPreflight.ts"
+  ],
   "type": "module",
+  "exports": {
+    "./bingo-blocks": "./src/bingo-blocks/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      "./bingo-blocks": {
+        "types": "./src/bingo-blocks/index.ts",
+        "default": "./dist/bingo-blocks.mjs"
+      },
+      "./package.json": "./package.json"
+    }
+  },
   "scripts": {
+    "build": "vp -C . pack",
     "ready": "vp check && vp run -r test && vp run -r build",
     "prepare": "vp config",
+    "test": "vp test",
     "cdk:account": "vp -C apps/cdk-account-setup exec cdk",
     "cdk:ephemeral": "vp -C apps/cdk-app-ephemeral exec cdk",
     "cdk:non-ephemeral": "vp -C apps/cdk-app-non-ephemeral exec cdk"
   },
   "devDependencies": {
-    "@jaykingson/vite-plus-base": "0.0.11",
+    "@jaykingson/vite-plus-base": "0.0.13",
     "@types/node": "catalog:",
+    "bingo-stratum": "0.11.1",
     "dependency-cruiser": "^18.5.0",
     "tsrs": "7.1.0-beta.tsrs2",
     "tsx": "^4.23.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@jaykingson/vite-plus-base": ">=0.0.13"
   },
   "devEngines": {
     "packageManager": {

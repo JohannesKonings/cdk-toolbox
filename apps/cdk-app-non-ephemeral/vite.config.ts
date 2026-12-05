@@ -1,6 +1,10 @@
-import { defineConfig } from "vite-plus";
+import { cdkToolbox } from "@jaykingson/cdk-toolbox/bingo-blocks";
+import { defineApplicationConfig } from "@jaykingson/vite-plus-base";
 
-export default defineConfig({
+export default defineApplicationConfig({
+  bingo: {
+    plugins: [cdkToolbox()],
+  },
   test: {
     environment: "node",
     include: ["lib/**/*.test.ts"],
