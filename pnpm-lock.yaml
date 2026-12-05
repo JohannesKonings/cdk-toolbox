@@ -208,11 +208,14 @@ importers:
   .:
     devDependencies:
       '@jaykingson/vite-plus-base':
-        specifier: 0.0.11
-        version: 0.0.11(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)
+        specifier: 0.0.12
+        version: 0.0.12(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.1
+      bingo-stratum:
+        specifier: 0.11.1
+        version: 0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
       dependency-cruiser:
         specifier: ^18.5.0
         version: 18.5.0
@@ -253,6 +256,12 @@ importers:
       cdk-nag:
         specifier: ^2.38.2
         version: 2.38.2(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-preflight:
+        specifier: ^1.20.19
+        version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-toolbox:
+        specifier: workspace:*
+        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
@@ -287,6 +296,12 @@ importers:
       cdk-nag:
         specifier: ^2.38.2
         version: 2.38.2(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-preflight:
+        specifier: ^1.20.19
+        version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-toolbox:
+        specifier: workspace:*
+        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
@@ -318,6 +333,12 @@ importers:
       cdk-nag:
         specifier: ^2.38.2
         version: 2.38.2(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-preflight:
+        specifier: ^1.20.19
+        version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
+      cdk-toolbox:
+        specifier: workspace:*
+        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
@@ -327,24 +348,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-      vite-plus:
-        specifier: 'catalog:'
-        version: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
-      vitest:
-        specifier: 5.0.3
-        version: 5.0.3(@types/node@24.19.1)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))
-
-  packages/bingo-blocks:
-    devDependencies:
-      '@jaykingson/vite-plus-base':
-        specifier: 0.0.11
-        version: 0.0.11(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vite:
-        specifier: 'catalog:'
-        version: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)'
       vite-plus:
         specifier: 'catalog:'
         version: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
@@ -671,10 +674,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jaykingson/vite-plus-base@0.0.11':
-    resolution: {integrity: sha512-gLf0EBlmC/dytKhRU1VW7NND+OvaDUPTBtheKsW1RRXExdpkhb00Az4kwNWxhqSAhcrpzOxSNXQ5q95RpV/zIQ==}
+  '@jaykingson/vite-plus-base@0.0.12':
+    resolution: {integrity: sha512-4/2U9Q3Oej1MzdWxDQ0wCvh5vi9Al0Pkk471SO4HZWMTrqJjkRFI+jN4TyMGMuelxyfMp0pVYwlsT9A544P2xA==}
     hasBin: true
     peerDependencies:
+      tsrs: 7.1.0-beta.tsrs2
       vite-plus: '>=1.0.0'
 
   '@jridgewell/resolve-uri@3.1.2':
@@ -1833,6 +1837,19 @@ packages:
     peerDependencies:
       aws-cdk-lib: ^2.176.0
       constructs: ^10.5.1
+
+  cdk-preflight@1.20.19:
+    resolution: {integrity: sha512-v/QdWExd3RMq2Jej0PN2YtpCwX0vVieszwp41hpU0i5OlGyhLIhdmrNM0JVmFNN+HwvHyTscvCSzZF13OuuTEw==}
+    hasBin: true
+    peerDependencies:
+      aws-cdk-lib: ^2.267.0
+      constructs: ^10.5.1
+    bundledDependencies:
+      - '@aws-sdk/client-cloudformation'
+      - '@aws-sdk/client-ec2'
+      - '@aws-sdk/client-lambda'
+      - '@aws-sdk/client-service-quotas'
+      - '@aws-sdk/client-sts'
 
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
@@ -3030,7 +3047,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@jaykingson/vite-plus-base@0.0.11(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)':
+  '@jaykingson/vite-plus-base@0.0.12(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)':
     dependencies:
       '@vitejs/devtools': 0.9.1(8660edf561a93ad84a0581068a06cde1)
       '@vitejs/devtools-oxc': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)
@@ -3038,8 +3055,9 @@ snapshots:
       '@vitejs/devtools-vite': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)
       '@vitejs/devtools-vite-task': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)
       '@vitejs/devtools-vitest': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vitest@5.0.3)
-      bingo: 0.16.2
-      bingo-stratum: 0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2)(zod@4.6.7)
+      bingo: 0.16.2(zod@4.6.7)
+      bingo-stratum: 0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2(zod@4.6.7))(zod@4.6.7)
+      tsrs: 7.1.0-beta.tsrs2
       vite-plus: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -3908,10 +3926,10 @@ snapshots:
     dependencies:
       '@octokit/types': 18.0.0
 
-  bingo-stratum@0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2)(zod@4.6.7):
+  bingo-stratum@0.11.1(bingo-fs@0.8.0)(bingo-systems@0.9.1)(bingo@0.16.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
       all-properties-lazy: 0.1.0
-      bingo: 0.16.2
+      bingo: 0.16.2(zod@4.6.7)
       bingo-fs: 0.8.0
       bingo-systems: 0.9.1
       cached-factory: 0.3.0
@@ -3928,7 +3946,7 @@ snapshots:
       get-github-auth-token: 0.2.1
       octokit: 5.0.5
 
-  bingo@0.16.2:
+  bingo@0.16.2(zod@4.6.7):
     dependencies:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.0
@@ -3946,6 +3964,7 @@ snapshots:
       read-pkg: 10.1.0
       slugify: 1.6.9
       without-undefined-properties: 0.1.2
+    optionalDependencies:
       zod: 4.6.7
 
   bottleneck@2.19.5: {}
@@ -3957,6 +3976,11 @@ snapshots:
   call-id@0.1.0: {}
 
   cdk-nag@2.38.2(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1):
+    dependencies:
+      aws-cdk-lib: 2.272.0(constructs@10.8.1)
+      constructs: 10.8.1
+
+  cdk-preflight@1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1):
     dependencies:
       aws-cdk-lib: 2.272.0(constructs@10.8.1)
       constructs: 10.8.1

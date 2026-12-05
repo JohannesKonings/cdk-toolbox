@@ -1,18 +1,17 @@
-import { fileURLToPath } from "node:url";
-
 import { defineWorkspaceConfig } from "@jaykingson/vite-plus-base";
 
-// `@jaykingson/vite-plus-base/bingo` is not exported yet. Root `vp test` loads
-// package tests with this config, so the stand-in has to resolve here too.
-const vitePlusBaseBingo = fileURLToPath(
-  new URL("./packages/bingo-blocks/src/testing/vite-plus-base-bingo.ts", import.meta.url),
-);
-
 export default defineWorkspaceConfig({
-  resolve: {
-    alias: {
-      "@jaykingson/vite-plus-base/bingo": vitePlusBaseBingo,
+  pack: {
+    entry: {
+      "bingo-blocks": "src/bingo-blocks/index.ts",
     },
+    deps: {
+      onlyBundle: false,
+    },
+    // oxc declarations require isolatedDeclarations. BingoBlock is not
+    // assignable to the stratum block base.createBlock returns, so the
+    // published types point at the TypeScript source instead.
+    dts: false,
   },
   bingo: {
     blockPackageJson: {
