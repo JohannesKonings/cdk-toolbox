@@ -35,7 +35,7 @@
     "cdk:non-ephemeral": "vp -C apps/cdk-app-non-ephemeral exec cdk"
   },
   "devDependencies": {
-    "@jaykingson/vite-plus-base": "0.0.12",
+    "@jaykingson/vite-plus-base": "0.0.13",
     "@types/node": "catalog:",
     "bingo-stratum": "0.11.1",
     "dependency-cruiser": "^18.5.0",
@@ -47,7 +47,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@jaykingson/vite-plus-base": ">=0.0.12"
+    "@jaykingson/vite-plus-base": ">=0.0.13"
   },
   "devEngines": {
     "packageManager": {
