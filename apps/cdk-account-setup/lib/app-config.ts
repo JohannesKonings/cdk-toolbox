@@ -33,7 +33,10 @@ export const githubActionsOidcConfig = {
   oidcUrl: "https://token.actions.githubusercontent.com",
   oidcAudience: "sts.amazonaws.com",
   allowedRepository: "JohannesKonings/cdk-toolbox",
-  allowedRepositorySub: "repo:JohannesKonings/cdk-toolbox:*",
+  // Immutable OIDC subjects are on for this repo, so `sub` is
+  // repo:<owner>@<owner id>/<repo>@<repo id>:...
+  // and not repo:JohannesKonings/cdk-toolbox:...
+  allowedRepositorySub: "repo:JohannesKonings@14806640/cdk-toolbox@1409112948:*",
 } as const;
 
 export type GitHubActionsOidcConfig = typeof githubActionsOidcConfig;

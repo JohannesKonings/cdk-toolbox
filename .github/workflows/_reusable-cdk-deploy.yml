@@ -69,6 +69,9 @@ jobs:
           role-to-assume: ${{ secrets.aws_role_to_assume }}
           aws-region: ${{ inputs.aws_region }}
 
+      - name: Build workspace packages
+        run: vp run -r build
+
       - name: Deploy stack
         env:
           APP_STAGE: ${{ steps.resolve-stage.outputs.stage }}

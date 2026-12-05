@@ -11,9 +11,10 @@
     "cdk:non-ephemeral": "vp -C apps/cdk-app-non-ephemeral exec cdk"
   },
   "devDependencies": {
-    "@jaykingson/vite-plus-base": "0.0.4",
+    "@jaykingson/vite-plus-base": "0.0.10",
     "@types/node": "catalog:",
     "dependency-cruiser": "^18.5.0",
+    "tsrs": "7.1.0-beta.tsrs2",
     "tsx": "^4.23.0",
     "typescript": "catalog:",
     "vite": "catalog:",
@@ -23,16 +24,16 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.9.1",
+      "version": "12.23.0",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "^24.0.0",
+      "version": "^26.13.1",
       "onFail": "download"
     }
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=26.13.1"
   }
 }

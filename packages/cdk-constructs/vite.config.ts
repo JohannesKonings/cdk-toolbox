@@ -8,6 +8,10 @@ export default defineLibraryConfig({
     deps: {
       onlyBundle: false,
     },
+    exports: {
+      // Dev-only condition. `vp pack` also writes publishConfig.exports at dist.
+      devExports: "development",
+    },
   },
   test: {
     environment: "node",
