@@ -16,7 +16,6 @@
     "dependency-cruiser": "^18.5.0",
     "tsrs": "7.1.0-beta.tsrs2",
     "tsx": "^4.23.0",
-    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
