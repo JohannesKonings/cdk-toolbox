@@ -1,6 +1,6 @@
 # cdk-toolbox
 
-vite-plus monorepo for shared CDK constructs and deployment apps.
+vite-plus monorepo for shared CDK constructs and deployment apps. The published package is `@jaykingson/cdk-toolbox` (MIT).
 
 ## Layout
 

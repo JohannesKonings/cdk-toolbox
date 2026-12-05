@@ -18,10 +18,10 @@ jobs:
       - run: vp check
       - run: vp run -r test
       - run: vp run -r build
-      - name: Publish cdk-toolbox
+      - name: "Publish @jaykingson/cdk-toolbox"
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          if pnpm view "cdk-toolbox@${VERSION}" version 2>/dev/null; then
+          if pnpm view "@jaykingson/cdk-toolbox@${VERSION}" version 2>/dev/null; then
             echo "Already published, skipping"
           else
             pnpm publish --no-git-checks --access public

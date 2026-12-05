@@ -186,9 +186,6 @@ catalogs:
     '@types/node':
       specifier: ^24
       version: 24.19.1
-    typescript:
-      specifier: ^7.0.2
-      version: 7.0.2
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@1.0.0
       version: 1.0.0
@@ -228,9 +225,6 @@ importers:
       tsx:
         specifier: ^4.23.0
         version: 4.23.15
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)'
@@ -247,6 +241,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cdk-constructs
     devDependencies:
+      '@jaykingson/cdk-toolbox':
+        specifier: workspace:*
+        version: link:../..
       aws-cdk:
         specifier: 2.1144.0
         version: 2.1144.0
@@ -259,18 +256,12 @@ importers:
       cdk-preflight:
         specifier: ^1.20.19
         version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
-      cdk-toolbox:
-        specifier: workspace:*
-        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
       tsx:
         specifier: ^4.23.0
         version: 4.23.15
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
@@ -287,6 +278,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cdk-constructs
     devDependencies:
+      '@jaykingson/cdk-toolbox':
+        specifier: workspace:*
+        version: link:../..
       aws-cdk:
         specifier: 2.1144.0
         version: 2.1144.0
@@ -299,18 +293,12 @@ importers:
       cdk-preflight:
         specifier: ^1.20.19
         version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
-      cdk-toolbox:
-        specifier: workspace:*
-        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
       tsx:
         specifier: ^4.23.0
         version: 4.23.15
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
@@ -324,6 +312,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cdk-constructs
     devDependencies:
+      '@jaykingson/cdk-toolbox':
+        specifier: workspace:*
+        version: link:../..
       aws-cdk:
         specifier: 2.1144.0
         version: 2.1144.0
@@ -336,18 +327,12 @@ importers:
       cdk-preflight:
         specifier: ^1.20.19
         version: 1.20.19(aws-cdk-lib@2.272.0(constructs@10.8.1))(constructs@10.8.1)
-      cdk-toolbox:
-        specifier: workspace:*
-        version: link:../..
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
       tsx:
         specifier: ^4.23.0
         version: 4.23.15
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)
@@ -363,9 +348,6 @@ importers:
       constructs:
         specifier: ^10.8.1
         version: 10.8.1
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2)'
@@ -4700,6 +4682,7 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.0.2
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
+    optional: true
 
   ufo@1.6.4: {}
 

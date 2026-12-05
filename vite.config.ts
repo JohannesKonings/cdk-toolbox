@@ -15,7 +15,7 @@ export default defineWorkspaceConfig({
   },
   bingo: {
     blockPackageJson: {
-      name: "cdk-toolbox",
+      name: "@jaykingson/cdk-toolbox",
     },
     blockAgentSkills: {
       glossaryMap: {

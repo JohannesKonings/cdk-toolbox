@@ -1,3 +1,5 @@
+The published package is `@jaykingson/cdk-toolbox`.
+
 ## Agent skills
 
 ### Issue tracker

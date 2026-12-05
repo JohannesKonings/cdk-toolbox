@@ -1,4 +1,4 @@
-import { cdkToolbox } from "cdk-toolbox/bingo-blocks";
+import { cdkToolbox } from "@jaykingson/cdk-toolbox/bingo-blocks";
 import { defineApplicationConfig } from "@jaykingson/vite-plus-base";
 
 export default defineApplicationConfig({

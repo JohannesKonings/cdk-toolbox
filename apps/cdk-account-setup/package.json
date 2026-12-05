@@ -11,14 +11,13 @@
     "@cdk-toolbox/cdk-constructs": "workspace:*"
   },
   "devDependencies": {
+    "@jaykingson/cdk-toolbox": "workspace:*",
     "aws-cdk": "2.1144.0",
     "aws-cdk-lib": "2.272.0",
     "cdk-nag": "^2.38.2",
     "cdk-preflight": "^1.20.19",
-    "cdk-toolbox": "workspace:*",
     "constructs": "^10.8.1",
     "tsx": "^4.23.0",
-    "typescript": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "zod": "catalog:"
