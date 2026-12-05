@@ -11,7 +11,7 @@
     "cdk:non-ephemeral": "vp -C apps/cdk-app-non-ephemeral exec cdk"
   },
   "devDependencies": {
-    "@jaykingson/vite-plus-base": "0.0.10",
+    "@jaykingson/vite-plus-base": "0.0.11",
     "@types/node": "catalog:",
     "dependency-cruiser": "^18.5.0",
     "tsrs": "7.1.0-beta.tsrs2",
