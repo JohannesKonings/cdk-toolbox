@@ -44,6 +44,9 @@ jobs:
           role-to-assume: ${{ secrets.aws_role_to_assume }}
           aws-region: ${{ inputs.aws_region }}
 
+      - name: Build workspace packages
+        run: vp run -r build
+
       - name: Install cdk-notifier
         run: |
           curl -L "https://github.com/karlderkaefer/cdk-notifier/releases/latest/download/cdk-notifier_$(uname)_amd64.gz" -o cdk-notifier.gz
