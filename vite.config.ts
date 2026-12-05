@@ -1,6 +1,19 @@
+import { fileURLToPath } from "node:url";
+
 import { defineWorkspaceConfig } from "@jaykingson/vite-plus-base";
 
+// `@jaykingson/vite-plus-base/bingo` is not exported yet. Root `vp test` loads
+// package tests with this config, so the stand-in has to resolve here too.
+const vitePlusBaseBingo = fileURLToPath(
+  new URL("./packages/bingo-blocks/src/testing/vite-plus-base-bingo.ts", import.meta.url),
+);
+
 export default defineWorkspaceConfig({
+  resolve: {
+    alias: {
+      "@jaykingson/vite-plus-base/bingo": vitePlusBaseBingo,
+    },
+  },
   bingo: {
     blockPackageJson: {
       name: "cdk-toolbox",
