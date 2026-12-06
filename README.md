@@ -40,4 +40,4 @@ vp -C apps/cdk-app-non-ephemeral exec cdk synth
 
 - `AWS_ROLE_TO_ASSUME` secret: ARN of `GitHubActionsCdkDeployRole` from `AccountSetupStack` (`GitHubActionsDeployRoleArn`). The first account-setup deploy is local; later workflow runs assume this role.
 - `CDK_DEFAULT_ACCOUNT` is set from OIDC credentials in deploy workflows
-- `DEVOPS_AGENT_MONITORING_ACCOUNT_ID` and `DEVOPS_AGENT_SPACE_ID` repository secrets: required to synth and deploy `AccountSetupStack`. The workflow passes them through as environment variables of the same names. `DEVOPS_AGENT_SPACE_ID` is the agent space UUID. The trust ARN is composed in code for `us-east-2`.
+- `envs` secret in `us-east-2`: JSON key `OPS_AGENT_MONITORING_ACCOUNT_ID` (12-digit monitoring account ID). Varlock loads it at synth. The Ops Agent role trust uses a dynamic reference, so the template has no account id. Create `AccountFoundationStack` before that key exists (`ACCOUNT_FOUNDATION_ONLY=1`). See `apps/cdk-account-setup/README.md`.

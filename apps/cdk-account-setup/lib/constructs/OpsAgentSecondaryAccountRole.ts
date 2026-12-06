@@ -8,7 +8,7 @@ import {
 } from "aws-cdk-lib/aws-iam";
 import { NagSuppressions } from "cdk-nag";
 import { Construct } from "constructs";
-import { devopsAgentSpaceArn } from "../app-config.ts";
+import { opsAgentMonitoringAccountReference, opsAgentSourceArnReference } from "../app-config.ts";
 
 const ROLE_NAME = "DevOpsAgentRole-SecondaryAccount";
 const SERVICE_PRINCIPAL = "aidevops.amazonaws.com";
@@ -17,26 +17,35 @@ const CREATE_SERVICE_LINKED_ROLE_POLICY_NAME = "AllowCreateServiceLinkedRoles";
 const RESOURCE_EXPLORER_SERVICE_LINKED_ROLE =
   "role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer";
 
-export type DevOpsAgentSecondaryAccountRoleProps = {
+export type OpsAgentSecondaryAccountRoleProps = {
+  /** Checked at synth. Not written into the template. */
   monitoringAccountId: string;
-  agentSpaceId: string;
 };
 
-export class DevOpsAgentSecondaryAccountRole extends Construct {
+/**
+ * Role the monitoring account's Ops Agent spaces assume in this source account.
+ * Trust conditions are Secrets Manager dynamic references. Synth still requires
+ * the monitoring account id so a missing value fails before deploy.
+ */
+export class OpsAgentSecondaryAccountRole extends Construct {
   public readonly role: Role;
 
-  constructor(scope: Construct, id: string, props: DevOpsAgentSecondaryAccountRoleProps) {
+  constructor(scope: Construct, id: string, props: OpsAgentSecondaryAccountRoleProps) {
     super(scope, id);
+
+    if (!/^\d{12}$/.test(props.monitoringAccountId)) {
+      throw new Error("OPS_AGENT_MONITORING_ACCOUNT_ID must be a 12-digit AWS account ID");
+    }
 
     this.role = new Role(this, "Role", {
       roleName: ROLE_NAME,
       assumedBy: new ServicePrincipal(SERVICE_PRINCIPAL, {
         conditions: {
           StringEquals: {
-            "aws:SourceAccount": props.monitoringAccountId,
+            "aws:SourceAccount": opsAgentMonitoringAccountReference(),
           },
           ArnLike: {
-            "aws:SourceArn": devopsAgentSpaceArn(props.monitoringAccountId, props.agentSpaceId),
+            "aws:SourceArn": opsAgentSourceArnReference(),
           },
         },
       }),
@@ -59,7 +68,7 @@ export class DevOpsAgentSecondaryAccountRole extends Construct {
       {
         id: "AwsSolutions-IAM4",
         reason:
-          "AWS DevOps Agent requires the AWS-managed AIDevOpsAgentAccessPolicy so investigation permissions stay current as AWS adds resource types.",
+          "Ops Agent requires the AWS-managed AIDevOpsAgentAccessPolicy so investigation permissions stay current as AWS adds resource types.",
         appliesTo: [`Policy::arn:<AWS::Partition>:iam::aws:policy/${ACCESS_POLICY_NAME}`],
       },
     ]);

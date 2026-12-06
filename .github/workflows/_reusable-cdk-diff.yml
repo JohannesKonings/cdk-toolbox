@@ -16,10 +16,6 @@ on:
     secrets:
       aws_role_to_assume:
         required: true
-      devops_agent_monitoring_account_id:
-        required: false
-      devops_agent_space_id:
-        required: false
 
 jobs:
   diff:
@@ -61,11 +57,9 @@ jobs:
       - name: CDK diff and post PR comment
         env:
           CDK_DEFAULT_ACCOUNT: ${{ steps.aws-credentials.outputs.aws-account-id }}
-          DEVOPS_AGENT_MONITORING_ACCOUNT_ID: ${{ secrets.devops_agent_monitoring_account_id }}
-          DEVOPS_AGENT_SPACE_ID: ${{ secrets.devops_agent_space_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          vp -C "${{ inputs.cdk_package }}" exec cdk diff 2>&1 | tee cdk-diff.log || true
+          vp -C "${{ inputs.cdk_package }}" exec -- varlock run -- cdk diff 2>&1 | tee cdk-diff.log || true
           cdk-notifier \
             --vcs github \
             --owner "${{ github.repository_owner }}" \

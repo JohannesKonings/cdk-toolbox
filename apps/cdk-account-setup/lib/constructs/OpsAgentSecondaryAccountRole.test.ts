@@ -1,22 +1,22 @@
 import { Stack } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
 import { describe, expect, it } from "vite-plus/test";
-import { DevOpsAgentSecondaryAccountRole } from "./DevOpsAgentSecondaryAccountRole.ts";
+import { OpsAgentSecondaryAccountRole } from "./OpsAgentSecondaryAccountRole.ts";
 
 const MONITORING_ACCOUNT_ID = "111111111111";
-const AGENT_SPACE_ID = "11111111-1111-1111-1111-111111111111";
-const AGENT_SPACE_ARN =
-  "arn:aws:aidevops:us-east-2:111111111111:agentspace/11111111-1111-1111-1111-111111111111";
+const MONITORING_ACCOUNT_REFERENCE =
+  "{{resolve:secretsmanager:envs:SecretString:OPS_AGENT_MONITORING_ACCOUNT_ID::}}";
+const SOURCE_ARN = `arn:aws:aidevops:us-east-2:${MONITORING_ACCOUNT_REFERENCE}:agentspace/*`;
 
-describe("DevOpsAgentSecondaryAccountRole", () => {
-  it("lets the monitoring-account agent space assume DevOpsAgentRole-SecondaryAccount", () => {
+describe("OpsAgentSecondaryAccountRole", () => {
+  it("lets every Ops Agent space in the monitoring account assume DevOpsAgentRole-SecondaryAccount", () => {
     const stack = new Stack(undefined, "Stack", { env: { region: "us-east-1" } });
-    new DevOpsAgentSecondaryAccountRole(stack, "DevOpsAgentSecondaryAccountRole", {
+    new OpsAgentSecondaryAccountRole(stack, "OpsAgentSecondaryAccountRole", {
       monitoringAccountId: MONITORING_ACCOUNT_ID,
-      agentSpaceId: AGENT_SPACE_ID,
     });
 
     const template = Template.fromStack(stack);
+    const resourcesJson = JSON.stringify(template.toJSON().Resources);
     const role = template.findResources("AWS::IAM::Role");
     const roleResource = Object.values(role)[0]?.Properties as {
       RoleName?: string;
@@ -52,10 +52,11 @@ describe("DevOpsAgentSecondaryAccountRole", () => {
       Action: "sts:AssumeRole",
       Principal: { Service: "aidevops.amazonaws.com" },
       Condition: {
-        StringEquals: { "aws:SourceAccount": MONITORING_ACCOUNT_ID },
-        ArnLike: { "aws:SourceArn": AGENT_SPACE_ARN },
+        StringEquals: { "aws:SourceAccount": MONITORING_ACCOUNT_REFERENCE },
+        ArnLike: { "aws:SourceArn": SOURCE_ARN },
       },
     });
+    expect(resourcesJson).not.toContain(MONITORING_ACCOUNT_ID);
 
     expect(JSON.stringify(roleResource.ManagedPolicyArns)).toContain(
       ":iam::aws:policy/AIDevOpsAgentAccessPolicy",
@@ -80,8 +81,5 @@ describe("DevOpsAgentSecondaryAccountRole", () => {
         ],
       ],
     });
-
-    const resourcesJson = JSON.stringify(template.toJSON().Resources);
-    expect(resourcesJson).not.toContain("agentspace/*");
   });
 });

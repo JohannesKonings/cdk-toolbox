@@ -35,8 +35,6 @@ jobs:
       aws_region: us-east-1
     secrets:
       aws_role_to_assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-      devops_agent_monitoring_account_id: ${{ secrets.DEVOPS_AGENT_MONITORING_ACCOUNT_ID }}
-      devops_agent_space_id: ${{ secrets.DEVOPS_AGENT_SPACE_ID }}
     permissions:
       contents: read
       id-token: write
@@ -120,6 +118,4 @@ jobs:
       - name: Deploy all account setup stacks
         env:
           CDK_DEFAULT_ACCOUNT: ${{ steps.aws-credentials.outputs.aws-account-id }}
-          DEVOPS_AGENT_MONITORING_ACCOUNT_ID: ${{ secrets.DEVOPS_AGENT_MONITORING_ACCOUNT_ID }}
-          DEVOPS_AGENT_SPACE_ID: ${{ secrets.DEVOPS_AGENT_SPACE_ID }}
-        run: vp -C apps/cdk-account-setup exec cdk deploy --all --require-approval never
+        run: vp -C apps/cdk-account-setup exec -- varlock run -- cdk deploy --all --require-approval never
