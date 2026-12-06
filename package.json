@@ -1,6 +1,6 @@
 {
   "name": "@jaykingson/cdk-toolbox",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "CDK apps and bingo blocks for vite-plus-base.",
   "license": "MIT",
   "repository": {
@@ -9,6 +9,7 @@
   },
   "files": [
     "dist",
+    "src/vite-plus-base.ts",
     "src/bingo-blocks/index.ts",
     "src/bingo-blocks/blockCdkPreflight/blockCdkPreflight.ts",
     "src/bingo-blocks/blockCdkApps/blockCdkApps.ts"
@@ -16,6 +17,7 @@
   "type": "module",
   "exports": {
     "./bingo-blocks": "./src/bingo-blocks/index.ts",
+    "./vite-plus-base": "./src/vite-plus-base.ts",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -23,6 +25,10 @@
       "./bingo-blocks": {
         "types": "./src/bingo-blocks/index.ts",
         "default": "./dist/bingo-blocks.mjs"
+      },
+      "./vite-plus-base": {
+        "types": "./src/vite-plus-base.ts",
+        "default": "./dist/vite-plus-base.mjs"
       },
       "./package.json": "./package.json"
     }
@@ -37,7 +43,7 @@
     "cdk:non-ephemeral": "vp -C apps/cdk-app-non-ephemeral exec cdk"
   },
   "devDependencies": {
-    "@jaykingson/vite-plus-base": "0.0.13",
+    "@jaykingson/vite-plus-base": "0.0.19",
     "@types/node": "catalog:",
     "bingo-stratum": "0.11.1",
     "dependency-cruiser": "^18.5.0",
@@ -48,7 +54,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@jaykingson/vite-plus-base": ">=0.0.13"
+    "@jaykingson/vite-plus-base": ">=0.0.19"
   },
   "devEngines": {
     "packageManager": {

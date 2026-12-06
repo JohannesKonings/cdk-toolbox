@@ -205,8 +205,8 @@ importers:
   .:
     devDependencies:
       '@jaykingson/vite-plus-base':
-        specifier: 0.0.13
-        version: 0.0.13(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)
+        specifier: 0.0.19
+        version: 0.0.19(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.1
@@ -656,8 +656,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jaykingson/vite-plus-base@0.0.13':
-    resolution: {integrity: sha512-glP7CD76eO8a+pPUxBE7svav4yhOTWPaoAGEFd/RIF9/9C6T8b9yQFBVedd7e1GEuUs7zpU2QrCEL7/em1X8zg==}
+  '@jaykingson/create@0.0.2':
+    resolution: {integrity: sha512-cJ+VAvqxagkT8yNeOvPuMisCQIebmHAwlsncG+gC37aI4h6NN0mER7Ba+YnAUFXdRBQ2+UB5LXGDszXm5forrA==}
+
+  '@jaykingson/vite-plus-base@0.0.19':
+    resolution: {integrity: sha512-ISwsaeejjjdkhslD4+SwaPJXx4RWfibT3b3CZ9EYwZllqUKpsz74at08skiaiBOrFqods3aVia9rPFvQXj6+Ow==}
     hasBin: true
     peerDependencies:
       tsrs: 7.1.0-beta.tsrs2
@@ -3029,8 +3032,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@jaykingson/vite-plus-base@0.0.13(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)':
+  '@jaykingson/create@0.0.2': {}
+
+  '@jaykingson/vite-plus-base@0.0.19(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(bingo-fs@0.8.0)(bingo-systems@0.9.1)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(tsrs@7.1.0-beta.tsrs2)(vite-plus@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(vitest@5.0.3)':
     dependencies:
+      '@jaykingson/create': 0.0.2
       '@vitejs/devtools': 0.9.1(8660edf561a93ad84a0581068a06cde1)
       '@vitejs/devtools-oxc': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)
       '@vitejs/devtools-rolldown': 0.9.1(@devframes/agentic@1.4.0)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(typescript@7.0.2))(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)

@@ -4,6 +4,7 @@ export default defineWorkspaceConfig({
   pack: {
     entry: {
       "bingo-blocks": "src/bingo-blocks/index.ts",
+      "vite-plus-base": "src/vite-plus-base.ts",
     },
     deps: {
       onlyBundle: false,
