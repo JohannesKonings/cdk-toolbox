@@ -49,6 +49,10 @@ describe("GitHubActionsOidcSetup", () => {
     expect(resourcesJson).toContain("cdk-hnb659fds-lookup-role-");
     expect(resourcesJson).toContain("cdk-hnb659fds-cfn-exec-role-");
     expect(resourcesJson).toContain("-us-east-1");
+    expect(resourcesJson).toContain("-us-east-2");
+    expect(resourcesJson).toContain("secretsmanager:GetSecretValue");
+    expect(resourcesJson).toContain("secret:envs-");
+    expect(resourcesJson).toContain("kms:Decrypt");
     expect(resourcesJson).not.toContain("AdministratorAccess");
   });
 });

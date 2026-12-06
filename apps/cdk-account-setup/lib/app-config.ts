@@ -1,16 +1,26 @@
 import { z } from "zod";
+import { ENVS_SECRET_NAME } from "./constructs/EnvsSecret.ts";
 
 const AWS_ACCOUNT_ID_PATTERN = /^\d{12}$/;
 const AWS_REGION_PATTERN = /^[a-z]{2}(?:-[a-z]+)+-\d$/;
 
-function requiredEnv(name: "AWS_ACCOUNT_ID") {
+/**
+ * Region of the monitoring-account Ops Agent spaces and of the `envs` secret.
+ * AccountSetupStack stays in us-east-1. The role stack uses this region so
+ * Secrets Manager dynamic references resolve.
+ */
+export const OPS_AGENT_SPACE_REGION = "us-east-2";
+
+const OPS_AGENT_MONITORING_ACCOUNT_REFERENCE = `{{resolve:secretsmanager:${ENVS_SECRET_NAME}:SecretString:OPS_AGENT_MONITORING_ACCOUNT_ID::}}`;
+
+function requiredEnv(name: "AWS_ACCOUNT_ID" | "OPS_AGENT_MONITORING_ACCOUNT_ID") {
   return z.preprocess(
     (value) => value ?? "",
     z.string().trim().min(1, `Missing required environment variable: ${name}`),
   );
 }
 
-export const accountSetupEnvSchema = z.object({
+const accountIdFields = {
   AWS_ACCOUNT_ID: requiredEnv("AWS_ACCOUNT_ID").pipe(
     z
       .string()
@@ -25,9 +35,33 @@ export const accountSetupEnvSchema = z.object({
       .describe("Optional AWS region identifier, for example us-east-1")
       .optional(),
   ),
+};
+
+export const accountFoundationEnvSchema = z.object(accountIdFields);
+
+export const accountSetupEnvSchema = accountFoundationEnvSchema.extend({
+  OPS_AGENT_MONITORING_ACCOUNT_ID: requiredEnv("OPS_AGENT_MONITORING_ACCOUNT_ID").pipe(
+    z
+      .string()
+      .regex(
+        AWS_ACCOUNT_ID_PATTERN,
+        "OPS_AGENT_MONITORING_ACCOUNT_ID must be a 12-digit AWS account ID",
+      )
+      .describe("12-digit monitoring account ID that owns the Ops Agent spaces"),
+  ),
 });
 
+export type AccountFoundationEnv = z.infer<typeof accountFoundationEnvSchema>;
 export type AccountSetupEnv = z.infer<typeof accountSetupEnvSchema>;
+
+/** Trust SourceArn for every agent space in the monitoring account. Plain string so CloudFormation resolves the dynamic reference. */
+export function opsAgentSourceArnReference(): string {
+  return `arn:aws:aidevops:${OPS_AGENT_SPACE_REGION}:${OPS_AGENT_MONITORING_ACCOUNT_REFERENCE}:agentspace/*`;
+}
+
+export function opsAgentMonitoringAccountReference(): string {
+  return OPS_AGENT_MONITORING_ACCOUNT_REFERENCE;
+}
 
 export const githubActionsOidcConfig = {
   oidcUrl: "https://token.actions.githubusercontent.com",
@@ -50,18 +84,41 @@ type AccountSetupEnvSource = Partial<
   Record<keyof AccountSetupEnv | AccountSetupEnvFallbackSource, string | undefined>
 >;
 
-export function resolveAccountSetupEnv(
-  env: AccountSetupEnvSource = process.env as AccountSetupEnvSource,
-): AccountSetupEnv {
-  const envWithFallbacks = {
+function accountIdFrom(env: AccountSetupEnvSource) {
+  return {
     AWS_ACCOUNT_ID: env.AWS_ACCOUNT_ID ?? env.CDK_DEFAULT_ACCOUNT,
     AWS_REGION: env.AWS_REGION ?? env.CDK_DEFAULT_REGION ?? env.AWS_DEFAULT_REGION ?? undefined,
   };
+}
 
-  const parsedEnv = accountSetupEnvSchema.safeParse(envWithFallbacks);
+function throwEnvError(message: string, missingOpsAgentKey: boolean): never {
+  const hint = missingOpsAgentKey
+    ? `\nDeploy AccountFoundationStack first with ACCOUNT_FOUNDATION_ONLY=1, add OPS_AGENT_MONITORING_ACCOUNT_ID (12 digits) to the envs secret in ${OPS_AGENT_SPACE_REGION}, then synth again.`
+    : "";
+  throw new Error(`${message}${hint}`);
+}
+
+export function resolveAccountFoundationEnv(
+  env: AccountSetupEnvSource = process.env as AccountSetupEnvSource,
+): AccountFoundationEnv {
+  const parsedEnv = accountFoundationEnvSchema.safeParse(accountIdFrom(env));
+  if (!parsedEnv.success) {
+    throwEnvError(parsedEnv.error.issues.map((issue) => issue.message).join("\n"), false);
+  }
+  return parsedEnv.data;
+}
+
+export function resolveAccountSetupEnv(
+  env: AccountSetupEnvSource = process.env as AccountSetupEnvSource,
+): AccountSetupEnv {
+  const parsedEnv = accountSetupEnvSchema.safeParse({
+    ...accountIdFrom(env),
+    OPS_AGENT_MONITORING_ACCOUNT_ID: env.OPS_AGENT_MONITORING_ACCOUNT_ID,
+  });
 
   if (!parsedEnv.success) {
-    throw new Error(parsedEnv.error.issues[0]?.message ?? "Invalid environment");
+    const message = parsedEnv.error.issues.map((issue) => issue.message).join("\n");
+    throwEnvError(message, message.includes("OPS_AGENT_MONITORING_ACCOUNT_ID"));
   }
 
   return parsedEnv.data;
