@@ -3,15 +3,17 @@ import { Template } from "aws-cdk-lib/assertions";
 import { describe, expect, it } from "vite-plus/test";
 import { DevOpsAgentSecondaryAccountRole } from "./DevOpsAgentSecondaryAccountRole.ts";
 
-const OPS_ACCOUNT_ID = "111111111111";
-const AGENT_SPACE_ARN = "arn:aws:aidevops:us-east-1:111111111111:agentspace/example";
+const MONITORING_ACCOUNT_ID = "111111111111";
+const AGENT_SPACE_ID = "11111111-1111-1111-1111-111111111111";
+const AGENT_SPACE_ARN =
+  "arn:aws:aidevops:us-east-2:111111111111:agentspace/11111111-1111-1111-1111-111111111111";
 
 describe("DevOpsAgentSecondaryAccountRole", () => {
-  it("lets the ops-account agent space assume DevOpsAgentRole-SecondaryAccount", () => {
-    const stack = new Stack();
+  it("lets the monitoring-account agent space assume DevOpsAgentRole-SecondaryAccount", () => {
+    const stack = new Stack(undefined, "Stack", { env: { region: "us-east-1" } });
     new DevOpsAgentSecondaryAccountRole(stack, "DevOpsAgentSecondaryAccountRole", {
-      opsAccountId: OPS_ACCOUNT_ID,
-      agentSpaceArn: AGENT_SPACE_ARN,
+      monitoringAccountId: MONITORING_ACCOUNT_ID,
+      agentSpaceId: AGENT_SPACE_ID,
     });
 
     const template = Template.fromStack(stack);
@@ -50,7 +52,7 @@ describe("DevOpsAgentSecondaryAccountRole", () => {
       Action: "sts:AssumeRole",
       Principal: { Service: "aidevops.amazonaws.com" },
       Condition: {
-        StringEquals: { "aws:SourceAccount": OPS_ACCOUNT_ID },
+        StringEquals: { "aws:SourceAccount": MONITORING_ACCOUNT_ID },
         ArnLike: { "aws:SourceArn": AGENT_SPACE_ARN },
       },
     });

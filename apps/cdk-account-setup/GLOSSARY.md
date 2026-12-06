@@ -4,7 +4,7 @@
 The permanent stack `AccountSetupStack` in `us-east-1`. It owns the GitHub Actions OIDC provider, the GitHub Actions deploy role, and the DevOps Agent secondary account role.
 
 **DevOps Agent secondary account role**:
-The IAM role `DevOpsAgentRole-SecondaryAccount`. The ops-account DevOps Agent space assumes it.
+The IAM role `DevOpsAgentRole-SecondaryAccount`. The monitoring-account DevOps Agent space assumes it.
 _Avoid_: assumable role, monitor role
 
 **GitHub Actions deploy role**:

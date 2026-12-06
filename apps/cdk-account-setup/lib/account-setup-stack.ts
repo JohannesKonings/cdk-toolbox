@@ -5,8 +5,8 @@ import { DevOpsAgentSecondaryAccountRole } from "./constructs/DevOpsAgentSeconda
 import { GitHubActionsOidcSetup } from "./constructs/GitHubActionsOidcSetup.ts";
 
 export type AccountSetupStackProps = cdk.StackProps & {
-  opsAccountId: string;
-  agentSpaceArn: string;
+  monitoringAccountId: string;
+  agentSpaceId: string;
 };
 
 export class AccountSetupStack extends cdk.Stack {
@@ -21,14 +21,14 @@ export class AccountSetupStack extends cdk.Stack {
       this,
       "DevOpsAgentSecondaryAccountRole",
       {
-        opsAccountId: props.opsAccountId,
-        agentSpaceArn: props.agentSpaceArn,
+        monitoringAccountId: props.monitoringAccountId,
+        agentSpaceId: props.agentSpaceId,
       },
     );
 
     new cdk.CfnOutput(this, "DevOpsAgentSecondaryAccountRoleArn", {
       value: devopsAgentSecondaryAccountRole.role.roleArn,
-      description: "Role the ops-account DevOps Agent space assumes in this account.",
+      description: "Role the monitoring-account DevOps Agent space assumes in this account.",
     });
 
     new cdk.CfnOutput(this, "GitHubActionsDeployRoleArn", {

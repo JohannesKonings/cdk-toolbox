@@ -8,6 +8,7 @@ import {
 } from "aws-cdk-lib/aws-iam";
 import { NagSuppressions } from "cdk-nag";
 import { Construct } from "constructs";
+import { devopsAgentSpaceArn } from "../app-config.ts";
 
 const ROLE_NAME = "DevOpsAgentRole-SecondaryAccount";
 const SERVICE_PRINCIPAL = "aidevops.amazonaws.com";
@@ -17,8 +18,8 @@ const RESOURCE_EXPLORER_SERVICE_LINKED_ROLE =
   "role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer";
 
 export type DevOpsAgentSecondaryAccountRoleProps = {
-  opsAccountId: string;
-  agentSpaceArn: string;
+  monitoringAccountId: string;
+  agentSpaceId: string;
 };
 
 export class DevOpsAgentSecondaryAccountRole extends Construct {
@@ -32,10 +33,10 @@ export class DevOpsAgentSecondaryAccountRole extends Construct {
       assumedBy: new ServicePrincipal(SERVICE_PRINCIPAL, {
         conditions: {
           StringEquals: {
-            "aws:SourceAccount": props.opsAccountId,
+            "aws:SourceAccount": props.monitoringAccountId,
           },
           ArnLike: {
-            "aws:SourceArn": props.agentSpaceArn,
+            "aws:SourceArn": devopsAgentSpaceArn(props.monitoringAccountId, props.agentSpaceId),
           },
         },
       }),
