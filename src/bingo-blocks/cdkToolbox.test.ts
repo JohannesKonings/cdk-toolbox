@@ -2,13 +2,31 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
+import { fileURLToPath } from "node:url";
+
 import { base, blockPackageJson } from "@jaykingson/vite-plus-base/bingo";
+import { assertPluginContract } from "@jaykingson/vite-plus-base/testing";
 import { producePreset } from "bingo-stratum";
 import { describe, expect, it } from "vite-plus/test";
 
+import cdkToolboxPlugin from "../vite-plus-base.ts";
 import { blockCdkApps, blockCdkPreflight, cdkToolbox } from "./index.ts";
 
 describe("cdkToolbox", () => {
+  it("matches the vite-plus-base plugin contract", async () => {
+    const plugin = await assertPluginContract(cdkToolboxPlugin, {
+      packageRoot: fileURLToPath(new URL("../..", import.meta.url)),
+    });
+
+    expect(plugin.id).toBe("cdk-toolbox");
+    expect(plugin.directories).toEqual(["apps/cdk-app", "apps/cdk-account-setup"]);
+    expect(plugin.options?.owner).toMatchObject({
+      type: "string",
+      default: "owner",
+    });
+    expect(plugin.options?.owner.message.length).toBeGreaterThan(0);
+  });
+
   it("declares cdk-preflight through the shared Package JSON block", () => {
     const preset = cdkToolbox();
     const creation = blockCdkPreflight.produce({
@@ -82,6 +100,9 @@ describe("cdkToolbox", () => {
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk synth"');
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk diff"');
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk deploy --all"');
+      expect(fileText(first.files, "vite.config.ts")).toContain('"check-synth"');
+      expect(fileText(first.files, "vite.config.ts")).toContain('command: "vp run check-synth"');
+      expect(fileText(first.files, "vite.config.ts")).toContain('owner: "owner"');
       expect(packageJson.devDependencies?.["aws-cdk"]).toBe("2.1144.0");
       expect(packageJson.devDependencies?.["aws-cdk-lib"]).toBe("2.272.0");
       expect(packageJson.devDependencies?.constructs).toBe("^10.8.1");
@@ -113,6 +134,39 @@ describe("cdkToolbox", () => {
       );
       expect(fileText(creation.files, "bin/app.ts")).toContain("githubOwner");
       expect(fileText(creation.files, "lib/github-repository.ts")).toContain("GITHUB_REPOSITORY");
+      expect(fileText(creation.files, "lib/github-repository.ts")).toContain('owner: "owner"');
+      expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
+        'repositoryOwner ?? "owner"',
+      );
+      expect(fileText(creation.files, "vite.config.ts")).toContain('command: "vp run check-synth"');
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes the preset owner into the account setup fallback", async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), "cdk-toolbox-bingo-"));
+
+    try {
+      const creation = await produceCreation(
+        directory,
+        {
+          name: "cdk-account-setup",
+          private: true,
+          type: "module",
+        },
+        undefined,
+        "test-owner",
+      );
+
+      expect(fileText(creation.files, "lib/github-repository.ts")).toContain('owner: "test-owner"');
+      expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
+        'repositoryOwner ?? "test-owner"',
+      );
+      expect(fileText(creation.files, "lib/github-repository.test.ts")).toContain(
+        'owner: "test-owner"',
+      );
+      expect(fileText(creation.files, "vite.config.ts")).toContain('owner: "test-owner"');
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
@@ -168,6 +222,7 @@ async function produceCreation(
   directory: string,
   packageJson: Record<string, unknown>,
   existingFiles?: Record<string, unknown>,
+  owner?: string,
 ) {
   const source = `${JSON.stringify(packageJson, null, 2)}\n`;
   await writeFile(path.join(directory, "package.json"), source);
@@ -188,7 +243,7 @@ async function produceCreation(
       throw new Error("bingo tests do not prompt.");
     },
   });
-  return producePreset(cdkToolbox(), {
+  return producePreset(cdkToolbox(owner === undefined ? undefined : { owner }), {
     files,
     mode: "transition",
     offline: true,

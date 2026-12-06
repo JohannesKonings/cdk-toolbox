@@ -14,32 +14,51 @@ const CDK_DEV_DEPENDENCIES = {
 const CDK_APP_PACKAGE = "cdk-app";
 const ACCOUNT_SETUP_PACKAGE = "cdk-account-setup";
 
+/** Fallback already written into the account-setup scaffold. Create passes a replacement. */
+export const DEFAULT_CDK_OWNER = "owner";
+
+/**
+ * Directories setup creates. The package name is the directory basename, which
+ * is what selects the scaffold. This repo's own apps use different names, so a
+ * bingo run here still only adds the CDK devDependencies.
+ */
+export const CDK_APP_DIRECTORY = "apps/cdk-app";
+export const ACCOUNT_SETUP_DIRECTORY = "apps/cdk-account-setup";
+
 type ScaffoldPackage = typeof CDK_APP_PACKAGE | typeof ACCOUNT_SETUP_PACKAGE;
 
-export const blockCdkApps = base.createBlock({
-  about: {
-    name: "CDK Apps",
-  },
-  produce({ options }) {
-    const extensions = [
-      blockPackageJson({
-        properties: {
-          devDependencies: { ...CDK_DEV_DEPENDENCIES },
-        },
-      }),
-    ];
-    const name = "name" in options && typeof options.name === "string" ? options.name : undefined;
-    const scaffold = scaffoldPackage(name);
-    if (!scaffold) {
-      return { extensions };
-    }
+export function createBlockCdkApps(owner: string = DEFAULT_CDK_OWNER) {
+  const accountOwner = owner.trim() || DEFAULT_CDK_OWNER;
+  return base.createBlock({
+    about: {
+      name: "CDK Apps",
+    },
+    produce({ options }) {
+      const extensions = [
+        blockPackageJson({
+          properties: {
+            devDependencies: { ...CDK_DEV_DEPENDENCIES },
+          },
+        }),
+      ];
+      const name = "name" in options && typeof options.name === "string" ? options.name : undefined;
+      const scaffold = scaffoldPackage(name);
+      if (!scaffold) {
+        return { extensions };
+      }
 
-    return {
-      extensions,
-      files: scaffold === CDK_APP_PACKAGE ? cdkAppFiles() : accountSetupFiles(),
-    };
-  },
-});
+      return {
+        extensions,
+        files:
+          scaffold === CDK_APP_PACKAGE
+            ? cdkAppFiles(accountOwner)
+            : accountSetupFiles(accountOwner),
+      };
+    },
+  });
+}
+
+export const blockCdkApps = createBlockCdkApps();
 
 function scaffoldPackage(name: string | undefined): ScaffoldPackage | undefined {
   if (name === CDK_APP_PACKAGE || name === ACCOUNT_SETUP_PACKAGE) {
@@ -48,11 +67,11 @@ function scaffoldPackage(name: string | undefined): ScaffoldPackage | undefined 
   return undefined;
 }
 
-function cdkAppFiles() {
+function cdkAppFiles(owner: string) {
   return {
     ".gitignore": "cdk.out\n",
     "cdk.json": cdkJson(),
-    "vite.config.ts": applicationConfig(),
+    "vite.config.ts": applicationConfig(owner, true),
     bin: {
       "app.ts": CDK_APP_BIN,
     },
@@ -63,19 +82,19 @@ function cdkAppFiles() {
   };
 }
 
-function accountSetupFiles() {
+function accountSetupFiles(owner: string) {
   return {
     ".gitignore": "cdk.out\n",
     "cdk.json": cdkJson(),
-    "vite.config.ts": applicationConfig(),
+    "vite.config.ts": applicationConfig(owner, true),
     bin: {
       "app.ts": ACCOUNT_SETUP_BIN,
     },
     lib: {
-      "account-setup-stack.ts": ACCOUNT_SETUP_STACK,
+      "account-setup-stack.ts": accountSetupStack(owner),
       "account-setup-stack.test.ts": ACCOUNT_SETUP_STACK_TEST,
-      "github-repository.ts": GITHUB_REPOSITORY,
-      "github-repository.test.ts": GITHUB_REPOSITORY_TEST,
+      "github-repository.ts": githubRepository(owner),
+      "github-repository.test.ts": githubRepositoryTest(owner),
     },
   };
 }
@@ -94,13 +113,27 @@ function cdkJson() {
   )}\n`;
 }
 
-function applicationConfig() {
-  return `import { cdkToolbox } from "@jaykingson/cdk-toolbox/bingo-blocks";
+function applicationConfig(owner: string, synthCheck: boolean) {
+  const checkTasks = synthCheck
+    ? `      "check-synth": {
+        command: "cdk synth",
+        cache: false,
+      },
+      "check-all": {
+        command: "vp run check-synth",
+        cache: false,
+      },`
+    : `      "check-all": {
+        command: "echo \\"no checks yet\\"",
+        cache: false,
+      },`;
+
+  return `import cdkToolbox from "@jaykingson/cdk-toolbox/vite-plus-base";
 import { defineApplicationConfig } from "@jaykingson/vite-plus-base";
 
 export default defineApplicationConfig({
   bingo: {
-    plugins: [cdkToolbox()],
+    plugins: [cdkToolbox.preset({ owner: ${JSON.stringify(owner)} })],
   },
   run: {
     tasks: {
@@ -116,6 +149,7 @@ export default defineApplicationConfig({
         command: "cdk deploy --all",
         cache: false,
       },
+${checkTasks}
     },
   },
   test: {
@@ -221,7 +255,8 @@ function repositoryUrl(repository: unknown): string | undefined {
 }
 `;
 
-const ACCOUNT_SETUP_STACK = `import { Aws, CfnOutput, Stack, type StackProps } from "aws-cdk-lib";
+function accountSetupStack(owner: string) {
+  return `import { Aws, CfnOutput, Stack, type StackProps } from "aws-cdk-lib";
 import {
   OidcProviderNative,
   PolicyStatement,
@@ -252,7 +287,7 @@ export class AccountSetupStack extends Stack {
   constructor(scope: Construct, id: string, props: AccountSetupStackProps = {}) {
     super(scope, id, props);
 
-    const owner = props.repositoryOwner ?? "owner";
+    const owner = props.repositoryOwner ?? ${JSON.stringify(owner)};
     const name = props.repositoryName ?? "repo";
     const repository = \`\${owner}/\${name}\`;
 
@@ -296,6 +331,7 @@ export class AccountSetupStack extends Stack {
   }
 }
 `;
+}
 
 const ACCOUNT_SETUP_STACK_TEST = `import { App } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
@@ -321,7 +357,8 @@ describe("AccountSetupStack", () => {
 });
 `;
 
-const GITHUB_REPOSITORY = `const GITHUB_SLUG = /^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$/;
+function githubRepository(owner: string) {
+  return `const GITHUB_SLUG = /^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$/;
 const GITHUB_URL = /github\\.com[:/]([^/]+)\\/([^/#?\\s]+?)(?:\\.git)?$/;
 
 export type GitHubRepository = {
@@ -351,7 +388,7 @@ export function resolveGitHubRepository(input: {
     return fromUrl;
   }
 
-  return { owner: "owner", name: input.packageName || "repo" };
+  return { owner: ${JSON.stringify(owner)}, name: input.packageName || "repo" };
 }
 
 function pair(owner: unknown, name: unknown): GitHubRepository | undefined {
@@ -396,8 +433,10 @@ function parseRepositoryUrl(value: string | undefined): GitHubRepository | undef
   return { owner, name };
 }
 `;
+}
 
-const GITHUB_REPOSITORY_TEST = `import { describe, expect, it } from "vite-plus/test";
+function githubRepositoryTest(owner: string) {
+  return `import { describe, expect, it } from "vite-plus/test";
 
 import { resolveGitHubRepository } from "./github-repository.ts";
 
@@ -429,9 +468,10 @@ describe("resolveGitHubRepository", () => {
 
   it("falls back to the package name so synth still has a subject", () => {
     expect(resolveGitHubRepository({ packageName: "aws-ops" })).toEqual({
-      owner: "owner",
+      owner: ${JSON.stringify(owner)},
       name: "aws-ops",
     });
   });
 });
 `;
+}
