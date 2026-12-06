@@ -19,6 +19,8 @@ new AccountSetupStack(app, "AccountSetupStack", {
     account: accountSetupEnv.AWS_ACCOUNT_ID,
     region: GLOBAL_SERVICES_REGION,
   },
+  opsAccountId: accountSetupEnv.DEVOPS_AGENT_OPS_ACCOUNT_ID,
+  agentSpaceArn: accountSetupEnv.DEVOPS_AGENT_SPACE_ARN,
 });
 
 Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));

@@ -6,10 +6,20 @@ Account-wide bootstrap CDK app.
 
 - A GitHub Actions OIDC provider for `https://token.actions.githubusercontent.com`
 - The deploy role `GitHubActionsCdkDeployRole`, which only workflows from `JohannesKonings/cdk-toolbox` can assume
+- The DevOps Agent secondary account role `DevOpsAgentRole-SecondaryAccount`, which the ops-account agent space assumes
 
-The role can assume the CDK bootstrap roles (`cdk-hnb659fds-*-<account>-us-east-1`). It does not have administrator access.
+The deploy role can assume the CDK bootstrap roles (`cdk-hnb659fds-*-<account>-us-east-1`). It does not have administrator access.
 
-CDK bootstrap must already exist in the account and `us-east-1`. The first deploy of this stack is local, because the GitHub workflow assumes this role. After deploy, set the repository secret `AWS_ROLE_TO_ASSUME` to the `GitHubActionsDeployRoleArn` output.
+`DevOpsAgentRole-SecondaryAccount` trusts `aidevops.amazonaws.com` only when `aws:SourceAccount` is the ops account and `aws:SourceArn` is that one agent space. It attaches the AWS managed policy `AIDevOpsAgentAccessPolicy` and allows `iam:CreateServiceLinkedRole` on this account's Resource Explorer service-linked role.
+
+Synth and deploy read these environment variables. Synth fails when either is missing or malformed:
+
+- `DEVOPS_AGENT_OPS_ACCOUNT_ID`: 12-digit ops account ID
+- `DEVOPS_AGENT_SPACE_ARN`: exact agent space ARN, `arn:aws:aidevops:<region>:<account-id>:agentspace/<space-id>`
+
+An `agentspace/*` value is rejected. The values are not stored in this repository. The Account Setup workflow injects GitHub Actions repository secrets with the same names.
+
+CDK bootstrap must already exist in the account and `us-east-1`. The first deploy of this stack is local, because the GitHub workflow assumes this role. After deploy, set the repository secret `AWS_ROLE_TO_ASSUME` to the `GitHubActionsDeployRoleArn` output. Set `DEVOPS_AGENT_OPS_ACCOUNT_ID` and `DEVOPS_AGENT_SPACE_ARN` before the next synth or deploy.
 
 ```bash
 vp -C apps/cdk-account-setup exec cdk synth
