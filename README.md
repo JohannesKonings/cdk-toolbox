@@ -13,10 +13,10 @@ vite-plus monorepo for shared CDK constructs and deployment apps. The published 
 
 ## Scaffold
 
-`@jaykingson/cdk-toolbox/vite-plus-base` is a vite-plus-base plugin. It owns `apps/cdk-app` and `apps/cdk-account-setup`. Setup creates those directories and names the packages `cdk-app` and `cdk-account-setup`. The preset then writes a CDK app, or an account-setup app (GitHub OIDC provider plus a deploy role). `--cdk-toolbox.owner` is the GitHub repository owner written into the account-setup files. The default is `owner`. Any other package that lists the preset only receives the CDK devDependencies.
+`@jaykingson/cdk-toolbox/vite-plus-base` is a vite-plus-base plugin. It owns `apps/cdk-app` and `apps/cdk-account-setup`. Setup creates those directories and names the packages `cdk-app` and `cdk-account-setup`. Each app is an empty shell: CDK devDependencies, `check-synth` and `check-all`, a CDK entry, `cdk.json`, `vite.config.ts`, and one stack with no resources. The repository owner decides what those stacks create. Any other package that lists the preset only receives the CDK devDependencies.
 
 ```bash
-vp create @jaykingson:monorepo -- --plugins @jaykingson/cdk-toolbox --cdk-toolbox.owner octo
+vp create @jaykingson:monorepo -- --plugins @jaykingson/cdk-toolbox
 ```
 
 ## Quick start

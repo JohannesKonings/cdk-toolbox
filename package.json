@@ -1,6 +1,6 @@
 {
   "name": "@jaykingson/cdk-toolbox",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "CDK apps and bingo blocks for vite-plus-base.",
   "license": "MIT",
   "repository": {

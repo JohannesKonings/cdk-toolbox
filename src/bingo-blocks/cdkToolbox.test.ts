@@ -20,11 +20,7 @@ describe("cdkToolbox", () => {
 
     expect(plugin.id).toBe("cdk-toolbox");
     expect(plugin.directories).toEqual(["apps/cdk-app", "apps/cdk-account-setup"]);
-    expect(plugin.options?.owner).toMatchObject({
-      type: "string",
-      default: "owner",
-    });
-    expect(plugin.options?.owner.message.length).toBeGreaterThan(0);
+    expect(plugin.options).toBeUndefined();
   });
 
   it("declares cdk-preflight through the shared Package JSON block", () => {
@@ -95,14 +91,20 @@ describe("cdkToolbox", () => {
       };
 
       expect(fileText(first.files, "cdk.json")).toContain('"app": "node bin/app.ts"');
+      expect(fileText(first.files, "cdk.json")).toContain('"versionReporting": false');
       expect(fileText(first.files, "bin/app.ts")).toContain("CdkAppStack");
       expect(fileText(first.files, "lib/cdk-app-stack.ts")).toContain("class CdkAppStack");
+      expectEmptyStack(fileText(first.files, "lib/cdk-app-stack.ts"));
+      expect(fileText(first.files, "lib/cdk-app-stack.test.ts")).toContain(
+        "expect(template.toJSON().Resources ?? {}).toEqual({});",
+      );
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk synth"');
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk diff"');
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "cdk deploy --all"');
       expect(fileText(first.files, "vite.config.ts")).toContain('"check-synth"');
       expect(fileText(first.files, "vite.config.ts")).toContain('command: "vp run check-synth"');
-      expect(fileText(first.files, "vite.config.ts")).toContain('owner: "owner"');
+      expect(fileText(first.files, "vite.config.ts")).toContain("cdkToolbox.preset()");
+      expect(fileText(first.files, "vite.config.ts")).not.toContain("owner");
       expect(packageJson.devDependencies?.["aws-cdk"]).toBe("2.1144.0");
       expect(packageJson.devDependencies?.["aws-cdk-lib"]).toBe("2.272.0");
       expect(packageJson.devDependencies?.constructs).toBe("^10.8.1");
@@ -116,7 +118,7 @@ describe("cdkToolbox", () => {
     }
   });
 
-  it("writes account setup parameterized by the GitHub repository", async () => {
+  it("writes a minimal account setup stack that still synths", async () => {
     const directory = await mkdtemp(path.join(tmpdir(), "cdk-toolbox-bingo-"));
 
     try {
@@ -125,48 +127,29 @@ describe("cdkToolbox", () => {
         private: true,
         type: "module",
       });
+      const generated = [
+        "bin/app.ts",
+        "lib/account-setup-stack.ts",
+        "lib/account-setup-stack.test.ts",
+        "vite.config.ts",
+        "cdk.json",
+      ]
+        .map((filePath) => fileText(creation.files, filePath))
+        .join("\n");
 
+      expect(fileText(creation.files, "bin/app.ts")).toContain("AccountSetupStack");
       expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
-        "GitHubActionsCdkDeployRole",
+        "class AccountSetupStack",
       );
-      expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
-        "token.actions.githubusercontent.com",
-      );
-      expect(fileText(creation.files, "bin/app.ts")).toContain("githubOwner");
-      expect(fileText(creation.files, "lib/github-repository.ts")).toContain("GITHUB_REPOSITORY");
-      expect(fileText(creation.files, "lib/github-repository.ts")).toContain('owner: "owner"');
-      expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
-        'repositoryOwner ?? "owner"',
+      expectEmptyStack(fileText(creation.files, "lib/account-setup-stack.ts"));
+      expect(fileText(creation.files, "lib/account-setup-stack.test.ts")).toContain(
+        "expect(template.toJSON().Resources ?? {}).toEqual({});",
       );
       expect(fileText(creation.files, "vite.config.ts")).toContain('command: "vp run check-synth"');
-    } finally {
-      await rm(directory, { recursive: true, force: true });
-    }
-  });
-
-  it("writes the preset owner into the account setup fallback", async () => {
-    const directory = await mkdtemp(path.join(tmpdir(), "cdk-toolbox-bingo-"));
-
-    try {
-      const creation = await produceCreation(
-        directory,
-        {
-          name: "cdk-account-setup",
-          private: true,
-          type: "module",
-        },
-        undefined,
-        "test-owner",
-      );
-
-      expect(fileText(creation.files, "lib/github-repository.ts")).toContain('owner: "test-owner"');
-      expect(fileText(creation.files, "lib/account-setup-stack.ts")).toContain(
-        'repositoryOwner ?? "test-owner"',
-      );
-      expect(fileText(creation.files, "lib/github-repository.test.ts")).toContain(
-        'owner: "test-owner"',
-      );
-      expect(fileText(creation.files, "vite.config.ts")).toContain('owner: "test-owner"');
+      expect(fileText(creation.files, "vite.config.ts")).toContain("cdkToolbox.preset()");
+      expect(creation.files?.lib).not.toHaveProperty("github-repository.ts");
+      expect(creation.files?.lib).not.toHaveProperty("github-repository.test.ts");
+      expect(generated).not.toMatch(/github|GitHub|OIDC|repositoryOwner|GITHUB_REPOSITORY/i);
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
@@ -222,7 +205,6 @@ async function produceCreation(
   directory: string,
   packageJson: Record<string, unknown>,
   existingFiles?: Record<string, unknown>,
-  owner?: string,
 ) {
   const source = `${JSON.stringify(packageJson, null, 2)}\n`;
   await writeFile(path.join(directory, "package.json"), source);
@@ -243,7 +225,7 @@ async function produceCreation(
       throw new Error("bingo tests do not prompt.");
     },
   });
-  return producePreset(cdkToolbox(owner === undefined ? undefined : { owner }), {
+  return producePreset(cdkToolbox(), {
     files,
     mode: "transition",
     offline: true,
@@ -256,6 +238,13 @@ async function produceCreation(
       ],
     },
   });
+}
+
+function expectEmptyStack(source: string) {
+  expect(source).not.toMatch(
+    /CfnOutput|CfnResource|new\s+(?!Stack\b|App\b|AccountSetupStack\b|CdkAppStack\b)\w+/,
+  );
+  expect(source).not.toMatch(/github|GitHub|OIDC|repositoryOwner|owner/i);
 }
 
 function packageJsonFrom(files: Record<string, unknown> | undefined) {
