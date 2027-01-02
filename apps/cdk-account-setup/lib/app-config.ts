@@ -13,7 +13,11 @@ export const OPS_AGENT_SPACE_REGION = "us-east-2";
 
 const OPS_AGENT_MONITORING_ACCOUNT_REFERENCE = `{{resolve:secretsmanager:${ENVS_SECRET_NAME}:SecretString:OPS_AGENT_MONITORING_ACCOUNT_ID::}}`;
 
-function requiredEnv(name: "AWS_ACCOUNT_ID" | "OPS_AGENT_MONITORING_ACCOUNT_ID") {
+const COST_ALERT_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function requiredEnv(
+  name: "AWS_ACCOUNT_ID" | "OPS_AGENT_MONITORING_ACCOUNT_ID" | "COST_ALERT_EMAIL",
+) {
   return z.preprocess(
     (value) => value ?? "",
     z.string().trim().min(1, `Missing required environment variable: ${name}`),
@@ -48,6 +52,12 @@ export const accountSetupEnvSchema = accountFoundationEnvSchema.extend({
         "OPS_AGENT_MONITORING_ACCOUNT_ID must be a 12-digit AWS account ID",
       )
       .describe("12-digit monitoring account ID that owns the Ops Agent spaces"),
+  ),
+  COST_ALERT_EMAIL: requiredEnv("COST_ALERT_EMAIL").pipe(
+    z
+      .string()
+      .regex(COST_ALERT_EMAIL_PATTERN, "COST_ALERT_EMAIL must be an email address")
+      .describe("Email address that receives budget and daily cost-anomaly alerts"),
   ),
 });
 
@@ -93,7 +103,7 @@ function accountIdFrom(env: AccountSetupEnvSource) {
 
 function throwEnvError(message: string, missingOpsAgentKey: boolean): never {
   const hint = missingOpsAgentKey
-    ? `\nDeploy AccountFoundationStack first with ACCOUNT_FOUNDATION_ONLY=1, add OPS_AGENT_MONITORING_ACCOUNT_ID (12 digits) to the envs secret in ${OPS_AGENT_SPACE_REGION}, then synth again.`
+    ? `\nDeploy AccountFoundationStack first with ACCOUNT_FOUNDATION_ONLY=1, add OPS_AGENT_MONITORING_ACCOUNT_ID (12 digits), COST_ALERT_EMAIL, GROK_BOT_ALARM_WEBHOOK_URL, and GROK_BOT_ALARM_WEBHOOK_TOKEN to the envs secret in ${OPS_AGENT_SPACE_REGION}, then synth again.`
     : "";
   throw new Error(`${message}${hint}`);
 }
@@ -114,11 +124,15 @@ export function resolveAccountSetupEnv(
   const parsedEnv = accountSetupEnvSchema.safeParse({
     ...accountIdFrom(env),
     OPS_AGENT_MONITORING_ACCOUNT_ID: env.OPS_AGENT_MONITORING_ACCOUNT_ID,
+    COST_ALERT_EMAIL: env.COST_ALERT_EMAIL,
   });
 
   if (!parsedEnv.success) {
     const message = parsedEnv.error.issues.map((issue) => issue.message).join("\n");
-    throwEnvError(message, message.includes("OPS_AGENT_MONITORING_ACCOUNT_ID"));
+    throwEnvError(
+      message,
+      message.includes("OPS_AGENT_MONITORING_ACCOUNT_ID") || message.includes("COST_ALERT_EMAIL"),
+    );
   }
 
   return parsedEnv.data;

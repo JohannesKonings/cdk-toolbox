@@ -10,6 +10,7 @@ import {
 } from "../../../lib/resource-tags.ts";
 import { GLOBAL_SERVICES_REGION } from "../../../lib/workload-region.ts";
 import { AccountFoundationStack } from "../lib/account-foundation-stack.ts";
+import { AccountMonitoringStack } from "../lib/account-monitoring-stack.ts";
 import { AccountSetupStack } from "../lib/account-setup-stack.ts";
 import {
   OPS_AGENT_SPACE_REGION,
@@ -55,6 +56,15 @@ if (!foundationOnly) {
     },
   );
   opsAgentAccountSetupStack.addStackDependency(accountFoundationStack);
+
+  const accountMonitoringStack = new AccountMonitoringStack(app, "AccountMonitoringStack", {
+    env: {
+      account: accountEnv.AWS_ACCOUNT_ID,
+      region: OPS_AGENT_SPACE_REGION,
+    },
+    costAlertEmail: resolveAccountSetupEnv().COST_ALERT_EMAIL,
+  });
+  accountMonitoringStack.addStackDependency(accountFoundationStack);
 }
 
 Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));

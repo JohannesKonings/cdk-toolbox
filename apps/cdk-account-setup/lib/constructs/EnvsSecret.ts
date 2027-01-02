@@ -6,6 +6,11 @@ import { Construct } from "constructs";
 
 export const ENVS_SECRET_NAME = "envs";
 
+/** CloudFormation dynamic reference to one JSON key in the `envs` secret. */
+export function envsSecretValue(jsonKey: string): string {
+  return `{{resolve:secretsmanager:${ENVS_SECRET_NAME}:SecretString:${jsonKey}::}}`;
+}
+
 export type EnvsSecretProps = {
   readonly encryptionKey: IKey;
 };
